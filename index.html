@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Photo to Pencil Sketch | Pencil Sketcher</title>
+    <meta
+      name="description"
+      content="Turn any photo into a pencil sketch in your browser. Adjust pencil strength, softness, paper and ink, then download a full-resolution PNG. Nothing is uploaded."
+    />
+    <link rel="canonical" href="https://marialancy.github.io/pencil-sketcher/" />
+    <meta name="theme-color" content="#F6F2EA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Photo to Pencil Sketch | Pencil Sketcher" />
+    <meta
+      property="og:description"
+      content="Turn any photo into a pencil sketch in your browser. Nothing is uploaded."
+    />
+    <meta property="og:url" content="https://marialancy.github.io/pencil-sketcher/" />
+    <meta property="og:image" content="https://marialancy.github.io/pencil-sketcher/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A pencil sketch of a young red deer beside the words Photo to pencil sketch." />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Apply the saved theme before first paint. The key is shared with the portfolio site.
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="logo" href="#top">Pencil Sketcher</a>
+        <nav aria-label="Page">
+          <a class="l" href="#how">How it works</a>
+          <button class="theme" id="theme" type="button">Dark mode</button>
+        </nav>
+      </header>
+
+      <main id="top">
+        <div class="intro">
+          <span class="hand">a small tool</span>
+          <h1>
+            Photo to
+            <span class="u"
+              >pencil<svg viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M3 9 C 40 3, 80 12, 120 6 S 180 4, 197 8" /></svg></span
+            >
+            sketch
+          </h1>
+          <p>Drop in a photo and get a graphite drawing back. Adjust the pencil, the paper and the ink, then download it.</p>
+          <span class="privacy mono"><i aria-hidden="true"></i>Runs in your browser. Your photo is never uploaded.</span>
+        </div>
+
+        <section class="drop" id="dropzone" aria-label="Choose a photo">
+          <div>
+            <b>Drop a photo here</b>
+            <div class="mono">JPG, PNG or WebP. You can also paste with Ctrl/Cmd+V.</div>
+          </div>
+          <div class="row">
+            <button class="btn p" type="button" id="choose">Choose a photo</button>
+            <button class="btn" type="button" id="sample">Use sample photo</button>
+            <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden />
+          </div>
+        </section>
+        <p class="status mono" id="status" role="status" aria-live="polite"></p>
+
+        <div class="tool">
+          <div>
+            <div class="frame">
+              <span class="tape" aria-hidden="true"></span>
+              <div class="stage" id="stage" data-state="loading">
+                <span class="loading mono" id="loading">Loading photo…</span>
+                <canvas id="after" width="1264" height="848" role="img" aria-label="Pencil sketch of your photo"></canvas>
+                <canvas id="before" width="1264" height="848" role="img" aria-label="Your original photo"></canvas>
+                <span class="divider" aria-hidden="true"></span>
+                <span class="tag a" aria-hidden="true">Before</span>
+                <span class="tag b" aria-hidden="true">After</span>
+              </div>
+              <span class="cap hand" id="caption">sample photo</span>
+            </div>
+            <div class="slider mono">
+              <label for="cut">Compare before and after</label>
+              <input id="cut" type="range" min="0" max="100" value="50" />
+              <output id="cutv" for="cut">50%</output>
+            </div>
+            <div class="hint" aria-hidden="true">
+              <span class="hand" id="hint">move over the photo, click to pin</span>
+              <svg viewBox="0 0 34 26"><path d="M2 20 C 10 4, 22 4, 31 12 M24 6 L31 12 L22 16" /></svg>
+            </div>
+          </div>
+
+          <form class="panel" id="controls" aria-label="Sketch controls">
+            <span class="tape" aria-hidden="true"></span>
+            <div class="field">
+              <label for="strength">Pencil strength <output id="strengthv" for="strength">5</output></label>
+              <input id="strength" type="range" min="1" max="8" step="1" value="5" />
+            </div>
+            <div class="field">
+              <label for="soft">Line softness <output id="softv" for="soft">6</output></label>
+              <input id="soft" type="range" min="1" max="20" step="1" value="6" />
+            </div>
+            <fieldset class="field">
+              <legend>Paper tone</legend>
+              <div class="seg" id="paper"></div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Ink colour</legend>
+              <div class="seg" id="ink"></div>
+            </fieldset>
+            <label class="check"><input type="checkbox" id="grain" checked />Paper grain</label>
+            <div class="actions">
+              <div class="row">
+                <button class="btn p" type="button" id="download">Download PNG</button>
+                <button class="btn" type="button" id="copy" hidden>Copy</button>
+              </div>
+              <button class="link" type="button" id="reset">Reset controls</button>
+            </div>
+          </form>
+        </div>
+
+        <section id="how" aria-labelledby="how-h">
+          <div class="sec-head"><h2 id="how-h">How it works</h2><span class="hand">five small steps</span></div>
+          <ol class="steps" id="steps">
+            <li>
+              <span class="n">STEP 1</span><canvas role="img" aria-label="Grayscale version of the photo"></canvas>
+              <h3>Grayscale</h3>
+              <p>Drop the colour. Keep only how light or dark each pixel is.</p>
+            </li>
+            <li>
+              <span class="n">STEP 2</span><canvas role="img" aria-label="Negative of the photo"></canvas>
+              <h3>Invert</h3>
+              <p>Flip it like a negative. Dark becomes light.</p>
+            </li>
+            <li>
+              <span class="n">STEP 3</span><canvas role="img" aria-label="Blurred negative"></canvas>
+              <h3>Blur</h3>
+              <p>Soften the negative. This sets how wide the lines are.</p>
+            </li>
+            <li>
+              <span class="n">STEP 4</span><canvas role="img" aria-label="Result of the colour dodge step"></canvas>
+              <h3>Colour dodge</h3>
+              <p>Divide the grey by the blurred negative. Edges stay dark, flat areas go white.</p>
+            </li>
+            <li>
+              <span class="n">STEP 5</span><canvas role="img" aria-label="Finished sketch in ink and paper colours"></canvas>
+              <h3>Ink and paper</h3>
+              <p>Apply the curve, then map to your ink and paper colours.</p>
+            </li>
+          </ol>
+          <pre class="formula" tabindex="0" aria-label="The formula">v = min(255, 255 × gray ÷ max(1, 255 − blurred))
+out = (v ÷ 255) ^ (1 + strength ÷ 4)</pre>
+        </section>
+      </main>
+
+      <footer>
+        <span>Built by Maria Devadoss. Sample image: AI-generated.</span>
+        <a href="https://marialancy.github.io/maria-devadoss/">Back to my portfolio</a>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
