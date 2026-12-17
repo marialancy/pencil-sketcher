@@ -4,7 +4,7 @@ const BASE = '/pencil-sketcher/';
 
 /** Preload the fonts the first screen needs so text doesn't flash in a fallback face. */
 function preloadFonts(): Plugin {
-  const critical = /(fraunces-latin-wght|inter-latin-wght|caveat-latin-500|jetbrains-mono-latin-400)-normal.*\.woff2$/;
+  const critical = /(lora-latin-wght|nunito-sans-latin-wght|dm-mono-latin-400)-normal.*\.woff2$/;
   return {
     name: 'preload-critical-fonts',
     transformIndexHtml: {

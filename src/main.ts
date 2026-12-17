@@ -1,8 +1,7 @@
-import '@fontsource-variable/fraunces';
-import '@fontsource-variable/inter';
-import '@fontsource/jetbrains-mono/400.css';
-import '@fontsource/jetbrains-mono/500.css';
-import '@fontsource/caveat/500.css';
+import '@fontsource-variable/lora';
+import '@fontsource-variable/nunito-sans';
+import '@fontsource/dm-mono/400.css';
+import '@fontsource/dm-mono/500.css';
 import './styles/global.css';
 
 import { canCopyImage, copyImage, downloadBlob, sketchFileName } from './image/export';
